@@ -1,0 +1,112 @@
+[
+  {
+    "stage": "Basic RAG",
+    "questions": 370,
+    "hit@5": 0.803,
+    "recall@5": 0.515,
+    "mrr@10": 0.646,
+    "ndcg@10": 0.521,
+    "hit@5 text": 0.767,
+    "hit@5 table": 0.835,
+    "hit@5 picture": 0.831,
+    "ndcg_change_vs_previous": null,
+    "p50_ms": 12,
+    "p95_ms": 32,
+    "usd_per_1000": 0.0
+  },
+  {
+    "stage": "+ layout-aware reading",
+    "questions": 370,
+    "hit@5": 0.789,
+    "recall@5": 0.519,
+    "mrr@10": 0.646,
+    "ndcg@10": 0.537,
+    "hit@5 text": 0.744,
+    "hit@5 table": 0.852,
+    "hit@5 picture": 0.795,
+    "ndcg_change_vs_previous": [
+      0.016,
+      -0.004,
+      0.037
+    ],
+    "p50_ms": 13,
+    "p95_ms": 34,
+    "usd_per_1000": 0.0
+  },
+  {
+    "stage": "+ keyword search",
+    "questions": 370,
+    "hit@5": 0.822,
+    "recall@5": 0.545,
+    "mrr@10": 0.676,
+    "ndcg@10": 0.562,
+    "hit@5 text": 0.785,
+    "hit@5 table": 0.904,
+    "hit@5 picture": 0.783,
+    "ndcg_change_vs_previous": [
+      0.025,
+      0.006,
+      0.044
+    ],
+    "p50_ms": 15,
+    "p95_ms": 35,
+    "usd_per_1000": 0.0
+  },
+  {
+    "stage": "+ pictures described",
+    "questions": 370,
+    "hit@5": 0.822,
+    "recall@5": 0.544,
+    "mrr@10": 0.683,
+    "ndcg@10": 0.569,
+    "hit@5 text": 0.779,
+    "hit@5 table": 0.887,
+    "hit@5 picture": 0.819,
+    "ndcg_change_vs_previous": [
+      0.007,
+      -0.001,
+      0.015
+    ],
+    "p50_ms": 15,
+    "p95_ms": 35,
+    "usd_per_1000": 0.0
+  },
+  {
+    "stage": "+ local reranker",
+    "questions": 370,
+    "hit@5": 0.827,
+    "recall@5": 0.549,
+    "mrr@10": 0.702,
+    "ndcg@10": 0.579,
+    "hit@5 text": 0.802,
+    "hit@5 table": 0.87,
+    "hit@5 picture": 0.819,
+    "ndcg_change_vs_previous": [
+      0.01,
+      -0.011,
+      0.031
+    ],
+    "p50_ms": 1453,
+    "p95_ms": 1900,
+    "usd_per_1000": 0.0
+  },
+  {
+    "stage": "+ LLM reranker instead",
+    "questions": 370,
+    "hit@5": 0.892,
+    "recall@5": 0.662,
+    "mrr@10": 0.77,
+    "ndcg@10": 0.659,
+    "hit@5 text": 0.878,
+    "hit@5 table": 0.922,
+    "hit@5 picture": 0.88,
+    "ndcg_change_vs_previous": [
+      0.09,
+      0.071,
+      0.11
+    ],
+    "p50_ms": 2313,
+    "p95_ms": 4366,
+    "usd_per_1000": 0.772
+  }
+]

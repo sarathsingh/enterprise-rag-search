@@ -1,0 +1,40 @@
+{
+  "permissions": {
+    "searches": 996,
+    "searches_with_an_answer_in_reach": 273,
+    "no_filter": {
+      "searches_with_a_leak": 853,
+      "passages_left": 5,
+      "nothing_left": 0,
+      "answer_kept": 222
+    },
+    "filter_after_search": {
+      "searches_with_a_leak": 0,
+      "passages_left": 1.24,
+      "nothing_left": 622,
+      "answer_kept": 222
+    },
+    "filter_before_search": {
+      "searches_with_a_leak": 0,
+      "passages_left": 5,
+      "nothing_left": 0,
+      "answer_kept": 240
+    }
+  },
+  "revocation": {
+    "passages_before": 5,
+    "passages_after": 0,
+    "passages_after_restoring": 5,
+    "seconds_to_take_effect": 0.125
+  },
+  "update": {
+    "passages_in_document": 4095,
+    "added": 1,
+    "removed": 1,
+    "kept": 4094,
+    "sent_to_embedding_model": 1,
+    "seconds": 1.6,
+    "new_text_found_at_once": true,
+    "old_text_gone_after_reverting": true
+  }
+}

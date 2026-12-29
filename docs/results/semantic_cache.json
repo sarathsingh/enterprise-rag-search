@@ -1,0 +1,172 @@
+{
+  "same_answer": [
+    {
+      "questions": [
+        "What was Citigroup's net income in 2024?",
+        "How much profit did Citigroup make in 2024?"
+      ],
+      "similarity": 0.892
+    },
+    {
+      "questions": [
+        "What was JPMorgan's revenue in 2024?",
+        "How much did JPMorgan bring in during 2024?"
+      ],
+      "similarity": 0.886
+    },
+    {
+      "questions": [
+        "How many people work at Morgan Stanley?",
+        "What is Morgan Stanley's headcount?"
+      ],
+      "similarity": 0.876
+    },
+    {
+      "questions": [
+        "How do I ground an aircraft?",
+        "What are the steps for grounding an aircraft?"
+      ],
+      "similarity": 0.892
+    },
+    {
+      "questions": [
+        "When must torque wrenches be calibrated?",
+        "How often do torque wrenches need calibration?"
+      ],
+      "similarity": 0.899
+    },
+    {
+      "questions": [
+        "What is a posted worker?",
+        "Who counts as a posted worker?"
+      ],
+      "similarity": 0.871
+    },
+    {
+      "questions": [
+        "How is undeclared care work defined?",
+        "What does undeclared care work mean?"
+      ],
+      "similarity": 0.93
+    },
+    {
+      "questions": [
+        "Which jobs face labour shortages?",
+        "Where are there not enough workers?"
+      ],
+      "similarity": 0.658
+    },
+    {
+      "questions": [
+        "What is the maximum tyre pressure?",
+        "How high can the tyre pressure go?"
+      ],
+      "similarity": 0.813
+    },
+    {
+      "questions": [
+        "Can I weld near a fuel tank?",
+        "Is welding close to a fuel tank allowed?"
+      ],
+      "similarity": 0.894
+    }
+  ],
+  "different_answer": [
+    {
+      "questions": [
+        "What was Citigroup's net income in 2024?",
+        "What was Citigroup's net income in 2023?"
+      ],
+      "similarity": 0.961
+    },
+    {
+      "questions": [
+        "What was JPMorgan's revenue in 2024?",
+        "What was JPMorgan's revenue in 2022?"
+      ],
+      "similarity": 0.936
+    },
+    {
+      "questions": [
+        "How many people work at Morgan Stanley?",
+        "How many people work at JPMorgan?"
+      ],
+      "similarity": 0.785
+    },
+    {
+      "questions": [
+        "How do I ground an aircraft?",
+        "How do I unground an aircraft?"
+      ],
+      "similarity": 0.912
+    },
+    {
+      "questions": [
+        "When must torque wrenches be calibrated?",
+        "When must pressure gauges be calibrated?"
+      ],
+      "similarity": 0.654
+    },
+    {
+      "questions": [
+        "How many workers were posted to Germany?",
+        "How many workers were posted from Germany?"
+      ],
+      "similarity": 0.958
+    },
+    {
+      "questions": [
+        "Which jobs face labour shortages?",
+        "Which jobs face labour surpluses?"
+      ],
+      "similarity": 0.825
+    },
+    {
+      "questions": [
+        "What is the maximum tyre pressure?",
+        "What is the minimum tyre pressure?"
+      ],
+      "similarity": 0.825
+    },
+    {
+      "questions": [
+        "Can I weld near a fuel tank?",
+        "Can I weld near an empty fuel tank?"
+      ],
+      "similarity": 0.95
+    },
+    {
+      "questions": [
+        "What is the torque for a 1/4 inch bolt?",
+        "What is the torque for a 3/8 inch bolt?"
+      ],
+      "similarity": 0.878
+    }
+  ],
+  "at_each_threshold": [
+    {
+      "threshold": 0.8,
+      "right_answer_reused": 9,
+      "wrong_answer_served": 8,
+      "of": 10
+    },
+    {
+      "threshold": 0.85,
+      "right_answer_reused": 8,
+      "wrong_answer_served": 6,
+      "of": 10
+    },
+    {
+      "threshold": 0.9,
+      "right_answer_reused": 1,
+      "wrong_answer_served": 5,
+      "of": 10
+    },
+    {
+      "threshold": 0.95,
+      "right_answer_reused": 0,
+      "wrong_answer_served": 3,
+      "of": 10
+    }
+  ]
+}
