@@ -1,0 +1,699 @@
+{
+ "table": {
+  "document": "annual_report_on_intra-eu_labour_mobility-KE0125029ENN",
+  "page": 179,
+  "plain_text": [
+   "DK 21 22 1 19 17 -2 21 21 0,1",
+   "EE 12 13 1 14 4 -10"
+  ],
+  "layout": [
+   "| | Nationals - 2022 | Nationals - 2023 | Nationals - Diff. (Pps) | EU movers - 2022 | EU movers - 2023 | EU movers - Diff. (Pps) | Third-country nationals - 2022 | Third-country nationals - 2023 | Third-country nationals - Diff. (Pps) |",
+   "| | Nationals - 2022 | Nationals - 2023 | Nationals - Diff. (Pps) | EU movers - 2022 | EU movers - 2023 | EU movers - Diff. (Pps) | Third-country nationals - 2022 | Third-country nationals - 2023 | Third-country nationals - Diff. (Pps) |",
+   "| DK | 21 | 22 | 1 | 19 | 17 | -2 | 21 | 21 | 0,1 |",
+   "| EE | 12 | 13 | 1 | | | | 14 | 4 | -10 |",
+   "| | Nationals - 2022 | Nationals - 2023 | Nationals - Diff. (Pps) | EU movers - 2022 | EU movers - 2023 | EU movers - Diff. (Pps) | Third-country nationals - 2022 | Third-country nationals - 2023 | Third-country nationals - Diff. (Pps) |",
+   "| | Nationals - 2022 | Nationals - 2023 | Nationals - Diff. (Pps) | EU movers - 2022 | EU movers - 2023 | EU movers - Diff. (Pps) | Third-country nationals - 2022 | Third-country nationals - 2023 | Third-country nationals - Diff. (Pps) |"
+  ]
+ },
+ "keywords": {
+  "question": "What was the topic for the Annual Stakeholder Conference held in November 2024?",
+  "tokens": [
+   "topic",
+   "annual",
+   "stakeholder",
+   "conference",
+   "held",
+   "november",
+   "2024"
+  ],
+  "meaning": {
+   "first_right": 34,
+   "top": [
+    {
+     "document": "morgan_stanley_2024",
+     "title": "morgan stanley 2024",
+     "page": 12,
+     "kind": "text",
+     "score": 0.5308,
+     "right_page": false,
+     "text": "In 2024, we further enhanced our benefits offerings, introducing a new medical plan administrator and option, and broader benefits decision support for employees and their families. Our Global Wellbeing Board, comprised of senior management from across the Firm's businesses and geographies, continues to shape and advance our wellbeing strategy with a focus on harmonizing our global benefit program"
+    },
+    {
+     "document": "recruitment_working_conditions_career_development-KI0124000ENN",
+     "title": "recruitment working conditions career development",
+     "page": 45,
+     "kind": "text",
+     "score": 0.5095,
+     "right_page": false,
+     "text": "Kick-Off/1st topic Meeting 27-28 June 2024 - Physical Meeting Brussels Meeting Chair: Conor O'Carroll - Meeting Rapporteur: Gareth O'Neill - Meeting Topic Expert: Karen Vandevelde"
+    },
+    {
+     "document": "recruitment_working_conditions_career_development-KI0124000ENN",
+     "title": "recruitment working conditions career development",
+     "page": 48,
+     "kind": "table",
+     "score": 0.5085,
+     "right_page": false,
+     "text": "| 28 June 2024 | Agenda | |---|---| | 11.15-12.00 | Plenary debrief and discussion | | | Debrief by each expert (5' each), animation by Chair and topic 1 expert | | 12.00-13.00 | Lunch | | 13.00-14.15 | From discussion to insight, from insight to outlook: feedback on the seminar | | | Insights from MSs, emerging issues, priorities, lessons to be taken back home Animated by Chair and Karen Vandevel"
+    },
+    {
+     "document": "morgan_stanley_2024",
+     "title": "morgan stanley 2024",
+     "page": 8,
+     "kind": "text",
+     "score": 0.5073,
+     "right_page": false,
+     "text": "Our next resolution plan submission will be a targeted resolution plan in July 2025. Further, we submit an annual recovery plan to the Federal Reserve that outlines the steps that management could take over time to generate or conserve financial resources in times of prolonged financial stress."
+    },
+    {
+     "document": "morgan_stanley_2024",
+     "title": "morgan stanley 2024",
+     "page": 26,
+     "kind": "text",
+     "score": 0.4907,
+     "right_page": false,
+     "text": "The results of operations in the past have been, and in the future may continue to be, materially affected by: competition; legislative, legal and regulatory developments; and other risk factors. These factors also may have an adverse impact on our ability to achieve our strategic objectives. Additionally, the discussion of our results of operations herein may contain forward-looking statements. T"
+    }
+   ]
+  },
+  "words": {
+   "first_right": 1,
+   "top": [
+    {
+     "document": "european_network_of_public_employment_services_annual-KE0124024ENN",
+     "title": "european network of public employment services annual",
+     "page": 15,
+     "kind": "text",
+     "score": 27.3728,
+     "right_page": true,
+     "text": "Recent data shows high employment overall, but lower participation for certain groups. In 2022, over 10% of young people aged 15-29 were not in employment, education, or training 13 . Meanwhile, the employment rate for those aged 55-64 increased from 45% in 2011 to 60.5% in 2021, though rates vary between Member States, highlighting the need to support older workers' retention in the labour market"
+    },
+    {
+     "document": "european_network_of_public_employment_services_annual-KE0124024ENN",
+     "title": "european network of public employment services annual",
+     "page": 17,
+     "kind": "text",
+     "score": 26.3278,
+     "right_page": true,
+     "text": "A Stakeholder Conference took place on 'Rethinking support to those furthest from the labour market', on 5 November 2024, in Brussels, Belgium. A synthesis paper is forthcoming. A Thematic Paper on 'PES digital services to successfully integrate vulnerable jobseekers' was published, following aThematic Review Workshop (hosted by Croatia) in November 2023."
+    },
+    {
+     "document": "european_network_of_public_employment_services_annual-KE0124024ENN",
+     "title": "european network of public employment services annual",
+     "page": 16,
+     "kind": "text",
+     "score": 20.3062,
+     "right_page": true,
+     "text": "Figure 8 Main messages from the Stakeholder Conference 'Rethinking support for those furthest from the labour market'"
+    },
+    {
+     "document": "european_network_of_public_employment_services_annual-KE0124024ENN",
+     "title": "european network of public employment services annual",
+     "page": 7,
+     "kind": "picture",
+     "score": 16.5628,
+     "right_page": false,
+     "text": "PES Network activities in 2024 17 Mutual learning events — Thematic review workshops, webinars, mutual assistance projects, working groups, stakeholder conference 13 News items — News on network events and publications 20 Learning resources — Study and survey reports, thematic papers, toolkit, position papers, practices 15 Benchlearning site visits — PES assessments from 4th cycle 3 Podcasts — Con"
+    },
+    {
+     "document": "european_network_of_public_employment_services_annual-KE0124024ENN",
+     "title": "european network of public employment services annual",
+     "page": 16,
+     "kind": "picture",
+     "score": 16.2417,
+     "right_page": true,
+     "text": "Figure 8. Main messages from the Stakeholder Conference “Rethinking support for those furthest from the labour market” PES Network Stakeholder Conference Rethinking support for those furthest from the labour market UNLOCKING POTENTIAL: NEXT STEPS Main messages in the illustration: A long-term mission Sustainable jobs Alone we go slow, together we go far Trust & communication PES We are stronger to"
+    }
+   ]
+  },
+  "both": {
+   "first_right": 1,
+   "top": [
+    {
+     "document": "european_network_of_public_employment_services_annual-KE0124024ENN",
+     "title": "european network of public employment services annual",
+     "page": 15,
+     "kind": "text",
+     "score": 0.5,
+     "right_page": true,
+     "text": "Recent data shows high employment overall, but lower participation for certain groups. In 2022, over 10% of young people aged 15-29 were not in employment, education, or training 13 . Meanwhile, the employment rate for those aged 55-64 increased from 45% in 2011 to 60.5% in 2021, though rates vary between Member States, highlighting the need to support older workers' retention in the labour market"
+    },
+    {
+     "document": "morgan_stanley_2024",
+     "title": "morgan stanley 2024",
+     "page": 12,
+     "kind": "text",
+     "score": 0.5,
+     "right_page": false,
+     "text": "In 2024, we further enhanced our benefits offerings, introducing a new medical plan administrator and option, and broader benefits decision support for employees and their families. Our Global Wellbeing Board, comprised of senior management from across the Firm's businesses and geographies, continues to shape and advance our wellbeing strategy with a focus on harmonizing our global benefit program"
+    },
+    {
+     "document": "european_network_of_public_employment_services_annual-KE0124024ENN",
+     "title": "european network of public employment services annual",
+     "page": 17,
+     "kind": "text",
+     "score": 0.3619,
+     "right_page": true,
+     "text": "A Stakeholder Conference took place on 'Rethinking support to those furthest from the labour market', on 5 November 2024, in Brussels, Belgium. A synthesis paper is forthcoming. A Thematic Paper on 'PES digital services to successfully integrate vulnerable jobseekers' was published, following aThematic Review Workshop (hosted by Croatia) in November 2023."
+    },
+    {
+     "document": "recruitment_working_conditions_career_development-KI0124000ENN",
+     "title": "recruitment working conditions career development",
+     "page": 45,
+     "kind": "text",
+     "score": 0.3604,
+     "right_page": false,
+     "text": "Kick-Off/1st topic Meeting 27-28 June 2024 - Physical Meeting Brussels Meeting Chair: Conor O'Carroll - Meeting Rapporteur: Gareth O'Neill - Meeting Topic Expert: Karen Vandevelde"
+    },
+    {
+     "document": "recruitment_working_conditions_career_development-KI0124000ENN",
+     "title": "recruitment working conditions career development",
+     "page": 48,
+     "kind": "table",
+     "score": 0.25,
+     "right_page": false,
+     "text": "| 28 June 2024 | Agenda | |---|---| | 11.15-12.00 | Plenary debrief and discussion | | | Debrief by each expert (5' each), animation by Chair and topic 1 expert | | 12.00-13.00 | Lunch | | 13.00-14.15 | From discussion to insight, from insight to outlook: feedback on the seminar | | | Insights from MSs, emerging issues, priorities, lessons to be taken back home Animated by Chair and Karen Vandevel"
+    }
+   ]
+  }
+ },
+ "code": {
+  "meaning": [
+   {
+    "document": "AFD-100607-009",
+    "title": "AFD-100607-009",
+    "page": 211,
+    "kind": "text",
+    "score": 0.4956,
+    "right_page": false,
+    "text": "Figure 75. Sheppard AFB Wichita Fall, Texas"
+   },
+   {
+    "document": "AFD-100607-009",
+    "title": "AFD-100607-009",
+    "page": 137,
+    "kind": "text",
+    "score": 0.4954,
+    "right_page": false,
+    "text": "Figure 1. Alpena ANG Alpena CRTC, Michigan"
+   },
+   {
+    "document": "AFD-100607-009",
+    "title": "AFD-100607-009",
+    "page": 189,
+    "kind": "text",
+    "score": 0.4814,
+    "right_page": false,
+    "text": "Figure 53. McConnell AFB Wichita, Kansas"
+   }
+  ],
+  "words": [
+   {
+    "document": "TO_00-25-172",
+    "title": "TO 00-25-172",
+    "page": 51,
+    "kind": "text",
+    "score": 17.8567,
+    "right_page": false,
+    "text": "4.1.2 Driving and Parking Fuel/Water Servicing Vehicle/Equipment. Fuel servicing vehicles will not be driven or parked closer than 25 feet from aircraft unless a spotter is used to direct the vehicle. (Exception: Fuel servicing vehicles being positioned for aircraft servicing may be driven under the horizontal stabilizers of AN-124, B-1, C-5, C-17, C-130, E-4, VC-25, and Boeing 747 aircraft as lon"
+   },
+   {
+    "document": "TO_00-25-172",
+    "title": "TO 00-25-172",
+    "page": 51,
+    "kind": "picture",
+    "score": 15.7454,
+    "right_page": false,
+    "text": "and a spotter is used.) Special attention must be given to clearances between the fuel servicing vehicle and the aircraft cargo door when open and the ramp when lowered.) Under no circumstances will the vehicle be positioned closer than 10 feet from the aircraft. (Exception: A-10, AN-124, B-52*, C-5, C-17, C-130, C-135, E-4B, VC-25, Boeing 747, C-27, and U-2R aircraft only, the vehicle may be with"
+   },
+   {
+    "document": "TO_00-25-172",
+    "title": "TO 00-25-172",
+    "page": 51,
+    "kind": "picture",
+    "score": 10.9699,
+    "right_page": false,
+    "text": "An operator shall remain in the vicinity of operating powered support equipment at all times. WARNING Avoid touching exhaust manifold if doubt exists as to temperature. Serious burns may result if the manifold is hot. c. Support equipment shall not be refueled while operating, or when exhaust manifold/piping is hot (750 degrees Fahrenheit (°F) or more). Support equipment shall not be started when "
+   }
+  ]
+ },
+ "ranking": {
+  "question": "Does the AFTF technical manual prohibit substitutions for ignition cables?",
+  "before": [
+   {
+    "document": "AFD-100607-009",
+    "title": "AFD-100607-009",
+    "page": 88,
+    "kind": "text",
+    "score": 0.5833,
+    "right_page": false,
+    "text": "Standard design circuit is two ignition cables (WP 003 00, Table 3) one from the energized terminal on the ignition transformer (continuous un-spliced conductor) to the ignitor and one from the ground side of the ignitor/ignitor housing back to the ground buss in the transformer cabinet. This allows the cables to be switched if a leakage fault develops in the energized conductor. Cables are consid"
+   },
+   {
+    "document": "AFD-100607-009",
+    "title": "AFD-100607-009",
+    "page": 135,
+    "kind": "table",
+    "score": 0.5769,
+    "right_page": false,
+    "text": "Table 1. Permanent Deviation Table | Installation | Facility Type | Approved Deviation | |---|---|---| | Alpena ANGB | Pro-Safe | Pro-Safe commercial fire trainer system. New PLC system and running fuel fire added in 2012. | | Avaino AB | Non-standard | Controls similar to CFRTF-3-P, mockup unique to Avaino, no effluent controls. | | Barksdale AFB | CFRTF-3-P Mod 5 | Effluent discharge to sanitary"
+   },
+   {
+    "document": "AFD-100607-009",
+    "title": "AFD-100607-009",
+    "page": 46,
+    "kind": "text",
+    "score": 0.5,
+    "right_page": false,
+    "text": "No modification of any AFTF shall be made without prior coordination and approval of the respective MAJCOM fire emergency services offices, AFCEC/COS (Fire Engineering), and AFCEC/ CXF (Fire Operations) Division offices."
+   },
+   {
+    "document": "AFD-100607-009",
+    "title": "AFD-100607-009",
+    "page": 17,
+    "kind": "text",
+    "score": 0.3333,
+    "right_page": false,
+    "text": "No modification of any aircraft fire training facility shall be made without prior coordination and approval of the respective MAJCOM fire emergency services offices, AFCEC/COS (Fire Engineering), and AFCEC/CXF (Fire Operations) Division offices."
+   },
+   {
+    "document": "AFD-100607-009",
+    "title": "AFD-100607-009",
+    "page": 18,
+    "kind": "picture",
+    "score": 0.25,
+    "right_page": false,
+    "text": "Figure 1. Generic AFTF - Propane tank, with manual pneumatic shutoff valves. - Commercial servicing stand; propane line. - Water conservation pond; water pump. - Electrical service rack and compressor shelter. - Trench area containing water, electric and propane lines. - Washdown. - Safety control stand (contains): ignition controls; manifold shutoff valve; nitrogen shutoff valve; fuel shutoff val"
+   },
+   {
+    "document": "AFD-100607-009",
+    "title": "AFD-100607-009",
+    "page": 46,
+    "kind": "picture",
+    "score": 0.2196,
+    "right_page": false,
+    "text": "Terminating the training exercise if incorrect personnel are present on the Control Stand and/or a distraction presents itself. 9 AFTF MODIFICATION. CAUTION No modification of any AFTF shall be made without prior coordination and approval of the respective MAJCOM fire emergency services offices, AFCEC/COS (Fire Engineering), and AFCEC/CXF (Fire Operations) Division offices. 10 COMMERCIAL-OFF-THE-S"
+   },
+   {
+    "document": "AFD-100607-009",
+    "title": "AFD-100607-009",
+    "page": 25,
+    "kind": "table",
+    "score": 0.2019,
+    "right_page": true,
+    "text": "Table 3. Master List of Consumable Materials - Continued | Nomenclature | Specifications/ Part No./NSN | CAGE Code | Use | Reference | |---|---|---|---|---| | Jet Fuel (JP-8) (JET A-1 ASTMD 1655) | MIL-T-83133D NSN 9130-01- 031-5816 | 81349 | Turbine Fuel (Thule only) | WP 009 00: Paragraph 4, steps c and j, Para- graph 5, step i Para- graph 5.1, step c WP 010 00: Paragraph 10, Paragraph 10.2, Par"
+   },
+   {
+    "document": "TO_00-25-172CL-4",
+    "title": "TO 00-25-172CL-4",
+    "page": 9,
+    "kind": "picture",
+    "score": 0.2,
+    "right_page": false,
+    "text": "5 RECORD OF APPLICABLE TIME COMPLIANCE TECHNICAL ORDERS (TCTOs). List of Time Compliance Technical Orders TCTO Number | TCTO Title | TCTO Date None 6 HCI HARDNESS CRITICAL ITEMS (HCI). CAUTION The HCI symbol (HCI) establishes special requirements limiting changes and substitutions and that the specific parts listed must be used to ensure hardness is not degraded. If included, items with nuclear su"
+   },
+   {
+    "document": "AFD-100607-009",
+    "title": "AFD-100607-009",
+    "page": 88,
+    "kind": "text",
+    "score": 0.1955,
+    "right_page": false,
+    "text": "25.1.1 A replacement high density polyethylene (HDPE) conduit (WP 003 00, Table 3) may be installed between the ignition transformer cabinet and the conduit entrance into the water jacket. A single new ignition cable (WP 003 00, Table 3) is pulled or blown through the conduit. Ends of the conduit are sealed around each ignition cable and a thread sealant suitable for continuous submersion. This is"
+   },
+   {
+    "document": "AFD-100607-009",
+    "title": "AFD-100607-009",
+    "page": 5,
+    "kind": "picture",
+    "score": 0.1923,
+    "right_page": false,
+    "text": "Systems approved by AFCEC as complying with the requirements of this Technical Order are in compliance with NFPA 1403-2007 Live Fire Training Evolutions, Chapter 7 Exterior Props and Chapter 8 Exterior Class-B Fires. All NFPA 1403 elements related to system and controls certification by nationally recognized testing laboratories has been accomplished by the Air Force internal operational test and "
+   },
+   {
+    "document": "AFD-100607-009",
+    "title": "AFD-100607-009",
+    "page": 51,
+    "kind": "text",
+    "score": 0.1875,
+    "right_page": false,
+    "text": "Extremely high temperatures and hot surfaces will be encountered during training exercise. It is imperative to wear appropriate protective clothing. Failure to comply may cause serious injury or death to personnel. SCBA shall be utilized for all exercises. While attempting to ignite fires, flames should be present within a reasonable amount of time (5-10 seconds), if not, close manual propane valv"
+   },
+   {
+    "document": "AFD-100607-009",
+    "title": "AFD-100607-009",
+    "page": 78,
+    "kind": "picture",
+    "score": 0.1429,
+    "right_page": false,
+    "text": "Problem is discovered, the owner is obligated to contact Air Force Civil Engineer Center (AFCEC), the commissioning authority, to determine what actions will be taken. AFCEC will determine if the AFTF will remain out-of-service, and if a site visit is necessary. Examples of major problems include any safety related condition that could lead to an imminent hazard such as: - LPG piping or tank corro"
+   },
+   {
+    "document": "AFD-100607-009",
+    "title": "AFD-100607-009",
+    "page": 13,
+    "kind": "text",
+    "score": 0.14,
+    "right_page": false,
+    "text": "The AFTF design was originally referred to as the Crash Fire Rescue Training Facility (CFRTF). The original Technical Order was published under this title dated 19 November 1996 and changed to the AFTF on 1 June 2002 when this TO went to digital media. The following is the Design Modification Effective Dates:"
+   },
+   {
+    "document": "AFD-091005-062",
+    "title": "AFD-091005-062",
+    "page": 1,
+    "kind": "text",
+    "score": 0.1307,
+    "right_page": false,
+    "text": "a. The definitions of ''shall'', ''will'', ''should'', and ''may'', contained in Specification MIL-M-38784, shall be applicable to use of these items in this technical manual. b. Insulating Matting - As used in this technical manual is rubber matting manufactured to withstand a maximum of 3000 volts of electricity to ground. c. High Voltage - As used in this technical manual applies to voltage of "
+   },
+   {
+    "document": "AFD-100607-009",
+    "title": "AFD-100607-009",
+    "page": 62,
+    "kind": "text",
+    "score": 0.125,
+    "right_page": false,
+    "text": "Inspect water conservation pond area. Examine visible portion of liner for damage. Inspect transformer enclosure, transformers, and ignition cable for corrosion, wear, or serviceability limits."
+   },
+   {
+    "document": "AFD-100607-009",
+    "title": "AFD-100607-009",
+    "page": 97,
+    "kind": "picture",
+    "score": 0.1242,
+    "right_page": false,
+    "text": "Figure 7. Champion Ignitor Pigtail Splice Detail Diagram of a waterproof splice joining high-voltage ignition cable. Labelled parts and materials: - Heat shrink tubing, MIL-1-23053/S Class 1 - Teflon tubing, MIL-1-22129 - High voltage ignition cable, MIL-C-3702-USMC or U7MC - Solder splice with Sn63 solder, or use appropriate high voltage (rated for 10 KV or greater) butt splice - RTV adhesive G. "
+   },
+   {
+    "document": "AFD-100607-009",
+    "title": "AFD-100607-009",
+    "page": 249,
+    "kind": "text",
+    "score": 0.1111,
+    "right_page": false,
+    "text": "EFFECTIVITY: AIRCRAFT FIRE TRAINING FACILITY"
+   },
+   {
+    "document": "AFD-100607-009",
+    "title": "AFD-100607-009",
+    "page": 236,
+    "kind": "text",
+    "score": 0.1,
+    "right_page": false,
+    "text": "The Thule AB facility is the only AFTF based on the standardized Air Force design using JP-type fuel as a fire source. The fire events provided are the same as the propane fuel system except atomized JP-8 is used as the fuel source."
+   },
+   {
+    "document": "TO_00-25-172CL-4",
+    "title": "TO 00-25-172CL-4",
+    "page": 86,
+    "kind": "text",
+    "score": 0.0909,
+    "right_page": false,
+    "text": "Simultaneous fuel and oxygen servicing on an aircraft is NOT authorized. Failure to comply could result in injury to, or death of, personnel or long-term health hazards. Electrical \"power-on\" portions of -6 or Joint technical Data (JTD) inspections are NOT authorized during concurrent munitions loading/unloading, aircraft reconfiguration, and fuel servicing operations. Upon direction of ATS, first"
+   },
+   {
+    "document": "AFD-100607-009",
+    "title": "AFD-100607-009",
+    "page": 13,
+    "kind": "table",
+    "score": 0.0833,
+    "right_page": false,
+    "text": "| AF | Air Force | |---|---| | AFCEC | Air Force Civil Engineer Center (FOA) | | AFOSH | Air Force Occupational Safety and Health | | AFTF | Aircraft Fire Training Facility | | AFTO | Air Force Technical Order | | AP | Attaching Parts | | APU | Auxiliary Power Unit | | AR | As Required | | ARFF | Aircraft Rescue Firefighting (vehicle) | | ASME | American Society of Mechanical Engi- neers | | ASSY "
+   },
+   {
+    "document": "TO_00-25-172",
+    "title": "TO 00-25-172",
+    "page": 55,
+    "kind": "text",
+    "score": 0.0833,
+    "right_page": false,
+    "text": "The use of any means to defeat the deadman control installed on fuel servicing equipment is expressly prohibited. Failure to comply could result in damage to, or destruction of, equipment or loss of mission effectiveness. For normal day-to-day fuel servicing, the servicing unit operator will hold the deadman control, unless aircraft checklists or operating procedures stipulate the aircraft refueli"
+   },
+   {
+    "document": "TO_00-25-172",
+    "title": "TO 00-25-172",
+    "page": 54,
+    "kind": "picture",
+    "score": 0.0714,
+    "right_page": false,
+    "text": "Do not disconnect this equipment while fuel servicing is in progress. h. The electrical power cables shall be of sufficient length to permit parking of the power unit outside the FSSZ. WARNING During fuel servicing, fuel vapors are forced out of the vents by the incoming fuel. An explosive vapor-air mixture normally exists in the vicinity of the aircraft fuel vent. Special care must be taken that "
+   },
+   {
+    "document": "AFD-100607-009",
+    "title": "AFD-100607-009",
+    "page": 17,
+    "kind": "text",
+    "score": 0.0714,
+    "right_page": false,
+    "text": "This Technical Order does not cover the operations and maintenance of COTS products built by manufacturing firms such as ProSafe, Inc. Kidde Fire Trainers, Kirila Fire Training Facilities, WRG Training Systems, and FireBlast 451. (AAI, IFTE, International Code Services, Symtron Systems, Inc. are now Kidde Fire Trainers products). Such COTS training systems shall be operated and maintained in stric"
+   },
+   {
+    "document": "AFD-100607-009",
+    "title": "AFD-100607-009",
+    "page": 46,
+    "kind": "text",
+    "score": 0.0667,
+    "right_page": false,
+    "text": "This Technical Order does not cover the operations and maintenance of COTS products built by manufacturing firms such as ProSafe, Inc. Kidde Fire Trainers, Kirila Fire Training Facilities, WRG Training Systems, and FireBlast 451. (AAI, IFTE, International Code Services, Symtron Systems, Inc. are now Kidde Fire Trainers products.) Such COTS training systems shall be operated and maintained in stric"
+   },
+   {
+    "document": "AFD-100607-009",
+    "title": "AFD-100607-009",
+    "page": 94,
+    "kind": "picture",
+    "score": 0.0667,
+    "right_page": false,
+    "text": "NOTE: THE DESIGN FEATURES OF THE ICS IGNITOR NO. 3860030 ARE DESIGNED FOR DIRECT SPARK IGNITION OF MAIN FLAME APPLICATIONS FOR OUTDOOR APPLICATIONS. CONSTRUCTED FROM STAINLESS STEEL, THIS UNIT IS SUITABLE FOR HARSH ENVIRONMENTS AND WORKING CONDITIONS. THIS UNIT IS DESIGNED FOR USE WITH VARIABLE IGNITION LEAD LENGTHS OF UP TO 400 DEGREES. TO BE USED IN CONJUNCTION WITH HIGH OUTPUT IGNITION TRANSFOR"
+   },
+   {
+    "document": "TO_00-25-172",
+    "title": "TO 00-25-172",
+    "page": 111,
+    "kind": "text",
+    "score": 0.0625,
+    "right_page": false,
+    "text": "Avoid the use of ABFDS that use gasoline-powered pump engines. Their exhaust pipes are hot enough to ignite any spilled or sprayed fuel. Use these units only in emergency situations. The diesel-powered engines are safe to use; their exhaust pipes are not hot enough to ignite fuel. Failure to comply could result in injury to, or death of, personnel or long term health hazards."
+   },
+   {
+    "document": "TO_00-25-172CL-1",
+    "title": "TO 00-25-172CL-1",
+    "page": 8,
+    "kind": "picture",
+    "score": 0.0625,
+    "right_page": false,
+    "text": "7 HCI HARDNESS CRITICAL ITEMS (HCI) CAUTION The HCI symbol (HCI) establishes special requirements limiting changes and substitutions and that the specific parts listed must be used to ensure hardness is not degraded. If included, items with nuclear survivability requirements are marked with the HCI symbol (HCI). All changes to, or proposed substitutions of, HCIs must be approved by the acquiring a"
+   },
+   {
+    "document": "AFD-100607-009",
+    "title": "AFD-100607-009",
+    "page": 1,
+    "kind": "text",
+    "score": 0.0589,
+    "right_page": false,
+    "text": "BASIC AND ALL CHANGES HAVE BEEN MERGED TO MAKE THIS A COMPLETE PUBLICATION. DISTRIBUTION STATEMENT A - Approved for public release; distribution is unlimited. PA Case Number 05-07285. Other requests for this document shall be referred to 406 SCMS/GUEE, Robins AFB, GA 31098. Questions concerning technical content shall be referred to AFCEC/ CXF. Published Under Authority of the Secretary of the Air"
+   },
+   {
+    "document": "AFD-100607-009",
+    "title": "AFD-100607-009",
+    "page": 46,
+    "kind": "picture",
+    "score": 0.0588,
+    "right_page": false,
+    "text": "(2) Position all ignitor switches to OFF. WARNING All distractions during all training exercises are strictly prohibited. Any type of distraction can cause inattention to detail with personnel engaged in the training exercise. With LP-gas flowing and fire present, personnel may inadvertently be injured, burned, or both, resulting in extreme burns or death. d. Ensuring all distractions are eliminat"
+   },
+   {
+    "document": "AFD-100607-009",
+    "title": "AFD-100607-009",
+    "page": 5,
+    "kind": "text",
+    "score": 0.0588,
+    "right_page": false,
+    "text": "3.2 Certification. All fire department personnel who inspect and operate the AFTF are required to be certified. To become certified, personnel are required to study the multimedia course material, entitled AFTF Inspection, Operation and Maintenance and pass the 50-question final exam with a minimum score of 80%. The test is called Liquid Propane Aircraft Fire Training Facility and is located in th"
+   }
+  ],
+  "after": [
+   {
+    "document": "AFD-100607-009",
+    "title": "AFD-100607-009",
+    "page": 25,
+    "kind": "table",
+    "score": 0.2019,
+    "right_page": true,
+    "text": "Table 3. Master List of Consumable Materials - Continued | Nomenclature | Specifications/ Part No./NSN | CAGE Code | Use | Reference | |---|---|---|---|---| | Jet Fuel (JP-8) (JET A-1 ASTMD 1655) | MIL-T-83133D NSN 9130-01- 031-5816 | 81349 | Turbine Fuel (Thule only) | WP 009 00: Paragraph 4, steps c and j, Para- graph 5, step i Para- graph 5.1, step c WP 010 00: Paragraph 10, Paragraph 10.2, Par",
+    "was": 7
+   },
+   {
+    "document": "AFD-100607-009",
+    "title": "AFD-100607-009",
+    "page": 88,
+    "kind": "text",
+    "score": 0.5833,
+    "right_page": false,
+    "text": "Standard design circuit is two ignition cables (WP 003 00, Table 3) one from the energized terminal on the ignition transformer (continuous un-spliced conductor) to the ignitor and one from the ground side of the ignitor/ignitor housing back to the ground buss in the transformer cabinet. This allows the cables to be switched if a leakage fault develops in the energized conductor. Cables are consid",
+    "was": 1
+   },
+   {
+    "document": "AFD-100607-009",
+    "title": "AFD-100607-009",
+    "page": 88,
+    "kind": "text",
+    "score": 0.1955,
+    "right_page": false,
+    "text": "25.1.1 A replacement high density polyethylene (HDPE) conduit (WP 003 00, Table 3) may be installed between the ignition transformer cabinet and the conduit entrance into the water jacket. A single new ignition cable (WP 003 00, Table 3) is pulled or blown through the conduit. Ends of the conduit are sealed around each ignition cable and a thread sealant suitable for continuous submersion. This is",
+    "was": 9
+   },
+   {
+    "document": "AFD-100607-009",
+    "title": "AFD-100607-009",
+    "page": 97,
+    "kind": "picture",
+    "score": 0.1242,
+    "right_page": false,
+    "text": "Figure 7. Champion Ignitor Pigtail Splice Detail Diagram of a waterproof splice joining high-voltage ignition cable. Labelled parts and materials: - Heat shrink tubing, MIL-1-23053/S Class 1 - Teflon tubing, MIL-1-22129 - High voltage ignition cable, MIL-C-3702-USMC or U7MC - Solder splice with Sn63 solder, or use appropriate high voltage (rated for 10 KV or greater) butt splice - RTV adhesive G. ",
+    "was": 16
+   },
+   {
+    "document": "AFD-100607-009",
+    "title": "AFD-100607-009",
+    "page": 135,
+    "kind": "table",
+    "score": 0.5769,
+    "right_page": false,
+    "text": "Table 1. Permanent Deviation Table | Installation | Facility Type | Approved Deviation | |---|---|---| | Alpena ANGB | Pro-Safe | Pro-Safe commercial fire trainer system. New PLC system and running fuel fire added in 2012. | | Avaino AB | Non-standard | Controls similar to CFRTF-3-P, mockup unique to Avaino, no effluent controls. | | Barksdale AFB | CFRTF-3-P Mod 5 | Effluent discharge to sanitary",
+    "was": 2
+   },
+   {
+    "document": "AFD-100607-009",
+    "title": "AFD-100607-009",
+    "page": 46,
+    "kind": "text",
+    "score": 0.5,
+    "right_page": false,
+    "text": "No modification of any AFTF shall be made without prior coordination and approval of the respective MAJCOM fire emergency services offices, AFCEC/COS (Fire Engineering), and AFCEC/ CXF (Fire Operations) Division offices.",
+    "was": 3
+   }
+  ],
+  "answer": "Yes. The manual’s consumables table states “No substitution permitted” for ignition cable. [1]",
+  "sources": [
+   {
+    "title": "AFD-100607-009",
+    "page": 25,
+    "quotes": [
+     "Ignition Cable | NSN 6145-00- 197-8166 or 6145-00-845- 1861 MIL-C- 3702-U5MC and MIL-C- | 81349 1EAY2 | Connects ignition transformer to ignitor. No substitution permitted."
+    ]
+   }
+  ],
+  "seconds": {
+   "embed": 0.0,
+   "search": 0.02,
+   "rerank": 3.02,
+   "answer": 2.16,
+   "total": 5.2
+  },
+  "tokens": {
+   "gpt-6-luna": [
+    7808,
+    144
+   ]
+  }
+ },
+ "permission": {
+  "question": "What was net income in 2024?",
+  "person": "Chen",
+  "no_check": [
+   {
+    "document": "bank_of_america_2024",
+    "title": "bank of america 2024",
+    "page": 93,
+    "kind": "table",
+    "score": 0.5,
+    "right_page": false,
+    "text": "| (Dollars in millions) - Net income | 2024 - $ 27,132 | 2023 - $ 26,515 | 2022 - $ 27,528 | |---|---|---|---| | Other comprehensive income (loss), net-of-tax: | | | | | Net change in debt securities | 158 | 573 | (6,028) | | Net change in debit valuation adjustments | (127) | (686) | 755 | | Net change in derivatives | 2,428 | 3,919 | (10,055) | | Employee benefit plan adjustments | 131 | (439) |"
+   },
+   {
+    "document": "morgan_stanley_2024",
+    "title": "morgan stanley 2024",
+    "page": 39,
+    "kind": "table",
+    "score": 0.5,
+    "right_page": false,
+    "text": "| $ in millions | 2024 | 2023 | 2022 | % Change - 2024 | % Change - 2023 | |---|---|---|---|---|---| | Net income applicable to Morgan Stanley | $ 859 | $ 639 | $ 660 | 34 % | (3)% |"
+   },
+   {
+    "document": "morgan_stanley_2024",
+    "title": "morgan stanley 2024",
+    "page": 79,
+    "kind": "table",
+    "score": 0.4,
+    "right_page": false,
+    "text": "| $ in millions | 2024 | 2023 | 2022 | |---|---|---|---| | Net income | $ 13,529 $ | 9,230 | $ 11,179 | | Other comprehensive income (loss), net of tax: | | | | | Foreign currency translation adjustments | (422) | (20) | (337) | | Change in net unrealized gains (losses) on available-for-sale securities | 521 | 1,098 | (4,437) | | Pension and other | 12 | (87) | 43 | | Change in net debt valuation "
+   },
+   {
+    "document": "morgan_stanley_2024",
+    "title": "morgan stanley 2024",
+    "page": 34,
+    "kind": "table",
+    "score": 0.3409,
+    "right_page": false,
+    "text": "| $ in millions | 2024 | 2023 | 2022 | % Change - 2024 | % Change - 2023 | |---|---|---|---|---|---| | Total non-interest expenses | 19,129 | 18,183 | 17,467 | 5 % | 4 % | | Income before provision for income taxes | 8,749 | 4,476 | 6,715 | 95 % | (33)% | | Provision for income taxes | 1,947 | 884 | 1,308 | 120 % | (32)% | | Net income | 6,802 | 3,592 | 5,407 | 89 % | (34)% | | Net income applicab"
+   },
+   {
+    "document": "morgan_stanley_2024",
+    "title": "morgan stanley 2024",
+    "page": 36,
+    "kind": "table",
+    "score": 0.3333,
+    "right_page": false,
+    "text": "| $ in millions | 2024 | 2023 | 2022 | % Change - 2024 | % Change - 2023 | |---|---|---|---|---|---| | Net income applicable to Morgan Stanley | $ 5,888 | $ 5,022 | $ 5,139 | 17 % | (2)% |"
+   }
+  ],
+  "after_search": [],
+  "inside_search": [
+   {
+    "document": "citigroup_2024",
+    "title": "citigroup 2024",
+    "page": 109,
+    "kind": "table",
+    "score": 0.7,
+    "right_page": false,
+    "text": "| In millions of dollars | 2024 | 2023 | 2022 | |---|---|---|---| | Net interest income-taxable equivalent basis per above (1) | $ 54,189 $ | 55,001 $ | 48,833 | | Markets net interest income-taxable equivalent basis (1) | 7,099 | 7,334 | 5,933 | | Non-Markets net interest income-taxable equivalent basis (1) | $ 47,090 $ | 47,667 $ | 42,900 |"
+   },
+   {
+    "document": "citigroup_2024",
+    "title": "citigroup 2024",
+    "page": 8,
+    "kind": "text",
+    "score": 0.5303,
+    "right_page": false,
+    "text": "Citigroup reported net income of $12.7 billion, or $5.94 per share. This compared to net income of $9.2 billion, or $4.04 per share in the prior year, which included larger impacts from certain notable items, including an Argentina currency devaluation, an FDIC special assessment, restructuring charges related to Citi's organizational simplification and an ACL build for transfer risk (see \"Cost of"
+   },
+   {
+    "document": "citigroup_2024",
+    "title": "citigroup 2024",
+    "page": 109,
+    "kind": "text",
+    "score": 0.4583,
+    "right_page": false,
+    "text": "(1) Interest income and Net interest income include TEGU discussed in the table above. Citi's net interest income in the fourth quarter of 2024 was $13.7 billion on a reported basis and $13.8 billion on a taxable equivalent basis, a decrease of $0.1 billion from the prior-year period, primarily driven by Markets (down approximately $0.1 billion), partially offset by non-Markets (up approximately $"
+   },
+   {
+    "document": "citigroup_2024",
+    "title": "citigroup 2024",
+    "page": 26,
+    "kind": "table",
+    "score": 0.3333,
+    "right_page": false,
+    "text": "| In millions of dollars, except as otherwise noted | 2024 | 2023 | 2022 | % Change 2024 vs. 2023 | % Change 2023 vs. 2022 | |---|---|---|---|---|---| | Provision (release) for credit losses on unfunded lending commitments | (9) | (12) | 12 | 25 | NM | | Provisions for benefits and claims (PBC), and other assets | (2) | (4) | 2 | 50 | NM | | Provisions (releases) for credit losses and PBC | $ (126"
+   },
+   {
+    "document": "citigroup_2024",
+    "title": "citigroup 2024",
+    "page": 22,
+    "kind": "table",
+    "score": 0.25,
+    "right_page": false,
+    "text": "| In millions of dollars, except as otherwise noted | 2024 | 2023 | 2022 | % Change 2024 vs. 2023 | % Change 2023 vs. 2022 | |---|---|---|---|---|---| | Net income (loss) | $ 4,930 | $ 3,871 | $ 5,800 | 27 % | (33) % | | Balance Sheet data (in billions of dollars) | | | | | | | EOP assets | $ 949 | $ 1,008 | $ 963 | (6) % | 5 % | | Average assets | 1,063 | 1,026 | 999 | 4 | 3 | | Efficiency ratio "
+   }
+  ]
+ }
+}

@@ -1,150 +1,260 @@
 # Enterprise RAG search
 
-An industrial group wants one place to ask questions across its maintenance manuals, HR reports and bank filings: 3,831 pages of text, tables, scans and diagrams. Every answer must show its source page, and people must only see what they are allowed to open.
+A worked example of building retrieval-augmented generation (RAG) for a company: search the documents, give the relevant passages to a language model, and get an answer with its source.
 
-The first version worked in a demo but got only half the answers right. This is how I traced the problem through the pipeline and fixed it, part by part.
+**The customer.** An industrial group has 3,831 pages of maintenance manuals, HR reports and bank filings. Staff want to ask questions in plain English. Every answer must point to its page, and nobody may see a document they are not cleared to open.
 
-![Before and after: correct answers rose from 51% to 78%, wrong answers fell from 20% to 9%, at twice the time and three times the cost](docs/images/scorecard.png)
+**What happened.** The first version answered 51% of test questions correctly. I traced the failures through the pipeline and fixed the parts that caused them. The final version answers 78% correctly.
+
+![Results of the first and final versions on 341 questions](docs/images/results.png)
+
+| | First version | Final version |
+|---|---|---|
+| Typical answer time | 3.1 s | 6.1 s |
+| Model cost per 1,000 questions | $0.34 | $1.09 |
 
 *The customer is fictional. The documents, the system and the measurements are real.*
 
-## What they get
+**On this page:** [Architecture](#architecture) | [One question, step by step](#one-question-step-by-step) | [Seven problems and fixes](#seven-problems-and-fixes) | [Where the time goes](#where-the-time-goes) | [How it was tested](#how-it-was-tested) | [Before a real rollout](#before-a-real-rollout) | [Run it](#run-it)
 
-Chen covers Citigroup and Jaya covers JPMorgan. They ask the same question, and each gets an answer from their own file, with the page beside it.
+## Architecture
 
-![Chen asks for net income in 2024 and gets Citigroup's figure. Jaya asks the same and gets JPMorgan's](docs/images/demo.png)
+![Architecture of the final system](docs/images/architecture.png)
 
-## The first version, and what it became
+| Stage | First version | Final version |
+|---|---|---|
+| Read the PDF | Text layer only (PDFium) | Docling for layout and tables, plus GPT-6 Luna for scans and charts |
+| Split | Every 200 words, 40 overlapping | At headings and table rows, up to about 220 words, one page each |
+| Meaning search | `text-embedding-3-small`, 512 numbers, cosine similarity | The same |
+| Keyword search | None | BM25 (`k1` 1.2, `b` 0.75) |
+| Merge | Not needed | Reciprocal rank fusion |
+| Permissions | None | Filter inside both searches |
+| Rerank | None | GPT-6 Luna orders 30 passages and keeps 6 |
+| Answer | GPT-6 Luna, top 5 passages | GPT-6 Luna, best 6 passages |
+| Check | Code compares each quote with its source | The same |
 
-I started with the standard recipe: extract the text, cut it into pieces, search by meaning, and let a model answer from the top five. It got **51%** right. Rather than swap the model, I followed the failures back through each stage.
+The answering model never changed. The whole gain comes from giving it better passages.
 
-![Architecture before and after](docs/images/architecture.png)
+## One question, step by step
 
-## Part one: getting the answers right
+A technician asks: **"Does the AFTF technical manual prohibit substitutions for ignition cables?"**
 
-I compared options on one set of questions and kept 341 others for the final score, so the figures below differ slightly from the headline.
+1. **Embed.** The question becomes a list of 512 numbers that represent its meaning.
+2. **Search twice.** Qdrant returns the 50 passages closest in meaning, and the 50 with the best keyword match. Both searches skip anything the person may not read.
+3. **Merge.** The two lists become one, and the top 30 are kept. The right passage, a parts table on page 25, is **7th**.
+4. **Rerank.** GPT-6 Luna reads all 30 against the question. Page 25 moves to **1st**, and the best six go forward.
+5. **Answer.** The model must copy its evidence before it answers: *"Connects ignition transformer to ignitor. No substitution permitted."*
+6. **Check.** Code confirms that quote really is on page 25.
 
-### 1. The system was misreading the PDFs
+> **Yes.** The manual's consumables table states "No substitution permitted" for ignition cable. [page 25]
 
-**What was wrong.** Plain text extraction flattens tables, so figures lose their row and column labels. The clue came from a check that compares every quote with the source: 36 of 341 answers had a quote it could not match.
+This took 5.2 seconds and used 7,808 input tokens, which costs less than a tenth of a cent.
 
-**What I changed.** A layout reader now keeps tables and headings intact, and a vision model describes diagrams and scans.
+## Seven problems and fixes
 
-**Why this option**
+Problems 1 to 3 are about getting answers right. Problems 4 to 7 are about running safely in a company. Tables below use the questions set aside for choosing between options, so they differ slightly from the final scores above.
+
+### 1. Tables lost their meaning when PDFs were read
+
+**The problem.** Bank of America's efficiency ratio improved from 66.79 to 65.57 in 2024. Asked about it with plain text, the system said it could not find the answer. PDF text extraction returns words in order but drops the grid around them.
+
+![A table row read as plain text and by the layout reader](docs/images/reading.png)
+
+**The fix.** [Docling](https://github.com/docling-project/docling) detects headings, tables and reading order, and writes each table with its column names. Long tables are cut between rows, and the header is repeated on every piece. Pages with scans or charts also get a written description from GPT-6 Luna.
 
 | Option | Correct answers | One-off cost |
 |---|---|---|
 | Plain text | 69% | None |
-| **Layout reader** | **78%** | About 80 minutes on a laptop |
-| Layout reader + picture descriptions (in use) | 76% | The same, plus $0.39 |
+| **Docling layout** | **78%** | About 80 minutes on a laptop |
+| Docling + picture descriptions (in use) | 76% | The same, plus $0.39 |
 
-*Measured with the rest of the final design in place.*
+**Why this choice.** Reading is slow but happens once per document, and it lifts every later stage.
 
-**The trade-off:** slower loading for better answers, which is worth it because each page is read once. Picture descriptions did not improve the score; the 2-point gap is within chance. I kept them so that scanned pages with no text can still be found, and they are the first thing I would cut.
+**The trade-off.** More processing time, and a heavier tool to maintain. Picture descriptions did not raise the score; 78% and 76% are too close to call. I kept them so scanned pages with no text can still be found, but they are the first thing I would cut.
 
-### 2. Part numbers were not being found
+### 2. Meaning search missed names, dates and codes
 
-**What was wrong.** Search by meaning understands "engine fire" but not `AN-124`. It found only 8 of 38 codes.
+**The problem.** An embedding captures what a passage is *about*. It is weak on exact terms. For the question below, it ranked a bank's staff benefits first, and the first correct page came 34th.
 
-**What I changed.** A keyword search now runs beside it, and the two result lists are merged.
+![Results from meaning search, keyword search and both merged](docs/images/hybrid.png)
 
-**Why this option**
+Codes were worse. A search for `AN-124`, an aircraft, returned captions about air force bases. Only 8 of 38 such codes were found in the top five.
+
+**The fix.** Run a second search with **BM25**, the standard keyword-ranking formula. It scores a passage higher when it contains the question's words, when those words are rare across all documents, and when the passage is short. Codes such as `AN-124` are kept whole as well as split.
+
+The two searches score on different scales (0.53 against 27.37), so the scores cannot be added. **Reciprocal rank fusion (RRF)** uses positions instead:
+
+```text
+score = 1 / (1 + position in meaning list) + 1 / (1 + position in keyword list)
+
+Page 17:  34th by meaning, 2nd by keyword  =  1/35 + 1/3  =  0.36   → 3rd overall
+```
+
+Many articles use 60 where this has 1. The small number is Qdrant's default, and it trusts the top of each list more.
 
 | Option | Codes found in top 5 | Right page in top 5, ordinary questions |
 |---|---|---|
 | Meaning only | 8 of 38 | 80% |
-| Keywords only | 36 of 38 | 79% |
-| **Both, merged** | **35 of 38** | **82%** |
+| Keywords only (BM25) | 36 of 38 | 79% |
+| **Both, merged with RRF** | **35 of 38** | **82%** |
 
-**The trade-off:** a second index to store, and one code lost compared with keywords alone. In return, one search box handles both kinds of question, with no noticeable delay.
+**Why this choice.** Each search fails on different questions. Together they cover both kinds, and the extra search takes milliseconds.
 
-### 3. The right page was found, but too far down the list
+**The trade-off.** A second index to store. Merging can also push a good result down, which is the next problem.
 
-**What was wrong.** A correct page was in the top 30 results 96% of the time, but in the top five only 82% of the time. The model never saw the rest.
+### 3. The right passage was found, but the model never saw it
 
-**What I changed.** A low-cost model now reads the top 30 passages and picks the best six.
+**The problem.** A correct page was in the top 30 results 96% of the time, but in the top 5 only 82% of the time. With five passages, the ignition cable question got this answer:
 
-**Why this option**
+> "The manual does **not** explicitly prohibit substitutions for ignition cables."
 
-![Five options compared by answer quality, time and cost](docs/images/designs.png)
+The rule was in 7th place. The first version happened to get this one right, so better search alone had made it worse.
 
-**The trade-off:** about 2.5 seconds and $0.57 per 1,000 questions more than simply passing 15 passages, for 8 points more correct answers. I chose accuracy, because a wrong maintenance or finance answer costs more than a short wait. For a live chat I would choose the 15 passages, which is also the fallback if the reranker fails. A small local reranker added 1.5 seconds and no clear gain in search quality, so I dropped it.
+![How reranking changed the order of passages](docs/images/rerank.png)
 
-## Part two: making it safe to run
+**The fix.** Search compares numbers computed in advance, so it never reads the question and passage together. A **reranker** does. GPT-6 Luna gets the question and all 30 passages, and returns the numbers of the most useful ones in order. If that call fails, the system falls back to the top 15 in search order.
 
-### 4. People could see files they should not
+![Accuracy against answer time for five options](docs/images/tradeoff.png)
 
-**What was wrong.** With no permission check, 853 of 996 searches returned a rival analyst's file. The obvious fix, removing those results afterwards, left 622 searches with nothing at all.
+**Why this choice.** Accuracy matters most here: a wrong maintenance answer costs more than a short wait. Passing 12 passages instead of 6 cost more and scored the same.
 
-**What I changed.** The permission rule now runs inside both searches, so a forbidden passage is never ranked.
+**The trade-off.** 2.6 seconds and $0.57 per 1,000 questions more than passing 15 passages unranked. For a live chat I would choose the 15. I also tried a small local reranker (`ms-marco-MiniLM-L6-v2`): it is free to call, but added 1.5 seconds on this laptop with no clear gain in ranking.
 
-**Why this option**
+### 4. Search ignored who was asking
 
-![Leaks and empty results for three ways of checking permissions](docs/images/permissions.png)
+**The problem.** Analysts who cover rival banks must not see each other's files. The first version had no check. The common fix, removing forbidden results after the search, leaves people with nothing when other teams' files fill the top places.
 
-**The trade-off:** every passage carries a copy of its access list, which must be kept in step with the source system. That is easier to manage than a separate index per team, where shared files would be stored many times. Removing access takes effect in about 0.1 seconds once the index is told.
+![Three ways to apply permissions, for one question](docs/images/permissions.png)
 
-### 5. A one-line edit meant reloading the whole document
+**The fix.** Every passage stores the groups that may read it. The filter goes inside each of the two searches, so forbidden passages never take a place in the list (simplified):
 
-**What was wrong.** Annual reports run to thousands of passages, and reloading everything for one edit wastes time and money.
+```python
+client.query_points(
+    "passages",
+    prefetch=[
+        Prefetch(query=meaning, using="meaning", filter=may_read(groups), limit=50),
+        Prefetch(query=words, using="words", filter=may_read(groups), limit=50),
+    ],
+    query=FusionQuery(fusion=Fusion.RRF),
+    limit=30,
+)
+```
 
-**What I changed.** Each passage gets an ID made from its content, so only changed passages are replaced.
+**Why this choice.** It is the only option of the three that neither leaks nor comes back empty. A separate index per team would also work, but shared files would be stored many times.
 
-**Why this option**
+**The trade-off.** The access list is a copy, so it must be kept in step with the source system. Once the index is told, a change takes effect in about 0.1 seconds.
 
-| Option | Passages sent to the embedding model after one edit |
+### 5. Changing one line meant reloading the whole document
+
+**The problem.** The Citigroup report is split into 4,095 passages. If one sentence changes, a simple pipeline embeds all 4,095 again.
+
+**The fix.** Each passage's ID is a SHA-256 hash of its content and page. On update, the system compares old and new IDs, adds the new ones, then deletes the old ones. Adding first means the document never disappears from search.
+
+| Option | Passages embedded after a one-sentence edit |
 |---|---|
 | Reload the document | 4,095 |
-| **Replace only what changed** | **1**, searchable in 1.6 seconds |
+| **Compare IDs** | **1**, searchable 1.6 seconds later |
 
-**The trade-off:** the page number is part of the ID, so text that moves to another page counts as changed. I accepted that because citations must point to the right page.
+**Why this choice.** Cost follows the size of the change, not the size of the document.
 
-### 6. Saved answers could be the wrong answers
+**The trade-off.** The page number is part of the ID. If a new paragraph pushes text onto the next page, that text counts as changed. I accepted this because every citation must name the right page.
 
-**The risk.** Reusing answers for *similar* questions saves money, but "net income in 2024" and "net income in 2023" look almost the same to a model.
+### 6. Reusing saved answers could serve the wrong one
 
-**What I built.** An answer is reused only for the same words and the same access. Any document or permission change clears the cache.
+**The problem.** A *semantic cache* saves money by reusing an answer when a new question is similar enough to an old one. I tested the idea before building it, and it is not safe here.
 
-**Why this option**
+![Similarity of question pairs with the same and different answers](docs/images/cache.png)
 
-| Option | Right answer reused | Wrong answer served |
+**The fix.** An answer is reused only when the words match and the person has exactly the same access. Any change to a document or a permission clears the cache.
+
+| Option | Right answers reused | Wrong answers served |
 |---|---|---|
-| Similar questions, loose match (0.80) | 9 of 10 | 8 of 10 |
-| Similar questions, strict match (0.95) | 0 of 10 | 3 of 10 |
-| **Same words only** | Repeats only | None from look-alike questions |
+| Semantic, cut-off 0.80 | 9 of 10 | 8 of 10 |
+| Semantic, cut-off 0.95 | 0 of 10 | 3 of 10 |
+| **Same words, same access** | Only exact repeats | 0 of 10, because the words differ |
 
-**The trade-off:** fewer saved answers, so a higher model bill. A wrong figure delivered instantly is worse than a slower right one.
+**Why this choice.** No cut-off separates the two groups, so tuning it would not help.
 
-### 7. The collection will grow
+**The trade-off.** Fewer answers are reused, so the model bill is higher.
 
-**The risk.** Comparing a question with every passage is fine today, but takes about a second at 1 million passages.
+### 7. Search slows down as the collection grows
 
-**What I built.** The database uses an HNSW index, which checks a small set of likely matches instead of everything.
+**The problem.** Comparing a question with every passage is exact, but the work grows with the collection.
 
-**Why this option**
+![Search time as the collection grows, with and without an index](docs/images/scale.png)
 
-![Search time at 100,000 and 1 million passages, with and without an index](docs/images/scale.png)
+**The fix.** **HNSW** links each passage to its near neighbours in a graph. A search walks towards the closest matches instead of checking everything. The main settings are `m` (links per passage, 16) and `ef` (candidates considered, 128 in this test).
 
-**The trade-off:** it misses 0.1% of the best matches and takes 8 minutes to build at 1 million passages, but is 19 times faster. Below about 20,000 passages it is not needed, and the database skips it. The larger collections were made by altering real passages.
+| At 1 million passages | 95% of searches faster than | Best matches found |
+|---|---|---|
+| Compare with everything | 978 ms | 100% |
+| HNSW, `ef` 32 | 35 ms | 98.7% |
+| **HNSW, `ef` 128** | **51 ms** | **99.9%** |
+| HNSW, `ef` 256 | 81 ms | 99.9% |
+
+**Why this choice.** `ef` 128 finds almost everything. Doubling it only made search slower.
+
+**The trade-off.** It misses 1 in 1,000 of the best matches, and the index took 8 minutes to build. At today's 16,531 passages either method is fast. The larger collections were made by altering real passages.
+
+## Where the time goes
+
+| Step | Typical time |
+|---|---|
+| Embed the question | 0.4 s |
+| Search and merge | 0.01 s |
+| Rerank | 2.6 s |
+| Write and check the answer | 2.7 s |
+
+Search is not the slow part. The two model calls are, so that is where any speed work should go.
+
+## How it was tested
+
+- **Questions.** 711 questions with marked answer pages. I used 370 to make choices and kept 341 for the final score.
+- **Search** was scored by whether a marked page reached the top five.
+- **Answers** were graded by a stronger model that saw the marked pages, the reference answer and the reply. It is not perfect.
+- **Chance.** The 27-point gain has a likely range of 22 to 33 points.
+
+Every table, method and margin of error is in [docs/measurements.md](docs/measurements.md). The examples come from [examples.json](docs/results/examples.json).
 
 ## Other choices
 
 | Part | Choice | Why | What it costs |
 |---|---|---|---|
-| Search database | Qdrant | Meaning, keywords and permissions in one query | One more service to run |
-| Embeddings | OpenAI small, cut to 512 numbers | A third of the memory for 2 points fewer hits | Text goes to an outside API |
-| Passages | Never cross a page | Every citation points to an exact page | Text that runs over a page is split |
-| Answer model | GPT-6 Luna, low effort | The whole pipeline costs about $1 per 1,000 questions | Weaker when an answer spans many pages |
+| Database | Qdrant | Meaning, keywords and permissions in one query | One more service to run |
+| Embedding size | 512 of 1,536 numbers | A third of the memory, 2 points fewer hits | Slightly weaker meaning search |
+| Citations | Passages never cross a page | Every source is one exact page | Text that runs over a page is split |
 | Framework | None | Every step is visible and testable | More code to maintain |
 
 ## Before a real rollout
 
-- **9% of answers are still wrong.** In the ones I read, it usually missed items in a long list or said something was missing when it was there. I would fix that next.
-- **Permissions are set in code here.** A real system must sync them from a source such as SharePoint, and any delay in that sync is a security gap.
-- **Answers were graded by a stronger model.** I would have the customer's own experts check a sample.
-- **It runs on one laptop.** Answers typically take 6 seconds, and 5% take over 13. The cache lives in memory, so several servers would need a shared one.
+- **9% of answers are still wrong.** In the ones I read, it usually missed items in a long list or said something was missing when it was there.
+- **Permissions are set in code.** A real system must sync them from a source such as SharePoint, and any delay is a security gap.
+- **People should check a sample of the grades,** ideally the customer's own experts.
+- **It runs on one laptop.** 5% of answers take over 13 seconds, and the cache would need to be shared between servers.
 
-How each number was measured: [docs/measurements.md](docs/measurements.md).
+## The demo
+
+Chen covers Citigroup and Jaya covers JPMorgan. They ask the same question, and each gets an answer from their own file.
+
+![The demo showing two people getting different answers to one question](docs/images/demo.png)
+
+<details>
+<summary><b>Terms used on this page</b></summary>
+
+| Term | Meaning |
+|---|---|
+| RAG | Finding relevant text first, then asking a model to answer from it |
+| Passage (chunk) | A short piece of a document, the unit that is searched |
+| Embedding (vector) | A list of numbers for the meaning of a text; similar texts get similar numbers |
+| Cosine similarity | How closely two embeddings point the same way; 1 is identical |
+| BM25 | A keyword-ranking formula that favours rare words and short passages |
+| RRF | Merging ranked lists by position instead of score |
+| Hybrid search | Meaning and keyword search together |
+| Reranker | A second model that reads the question and passages together and reorders them |
+| HNSW | A graph index that finds close vectors without checking them all |
+| Top k | How many results are kept |
+
+</details>
 
 ## Run it
 
