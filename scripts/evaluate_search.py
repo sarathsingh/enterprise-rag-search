@@ -101,6 +101,16 @@ def codes(client, embedder) -> dict:
             hits = index.search(code, None, 20, mode, vector)
             found += bool(set(ranked_pages(hits)[:5]) & where[code])
         report[f"found_in_top_5_{mode}"] = found
+    # The same three modes on ordinary questions, because codes are only part of the job.
+    asked = [question for question in questions() if not question.held_out]
+    wanted = dict(zip([q.id for q in asked], embedder.embed([q.text for q in asked]), strict=True))
+    report["ordinary_questions"] = len(asked)
+    for mode in ("meaning", "words", "both"):
+        result = evaluate(
+            asked, lambda q, mode=mode: index.search(q.text, None, 30, mode, wanted[q.id])
+        )
+        report[f"ordinary_hit@5_{mode}"] = result["hit@5"]
+        report[f"ordinary_ndcg@10_{mode}"] = result["ndcg@10"]
     print(json.dumps(report), flush=True)
     return report
 

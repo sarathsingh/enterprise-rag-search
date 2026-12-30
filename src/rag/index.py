@@ -127,7 +127,7 @@ class SearchIndex:
         vector: np.ndarray | None = None,
         pool: int = 50,
     ) -> list[Hit]:
-        """groups=None skips the permission check and exists only for experiments."""
+        """groups=None skips the permission check and exists only for measuring search quality."""
         if groups is not None and not groups:
             return []
         rule = may_read(groups) if groups is not None else None

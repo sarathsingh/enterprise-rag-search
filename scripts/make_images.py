@@ -60,34 +60,34 @@ def boxes(*items) -> str:
 
 
 def architecture() -> str:
-    return f"""<h2>What changed</h2>
-<p class="sub">Green boxes are new. The numbers match the problems explained in the README.</p>
-<div class="lane before"><h3>Before: basic RAG</h3>{
+    return f"""<h2>From the first version to the current one</h2>
+<p class="sub">Green boxes are new. The numbers match the fixes described below.</p>
+<div class="lane before"><h3>The first version</h3>{
         boxes(
             ("PDF text", "Words only", 0),
             ("Cut every 200 words", "Ignores tables and headings", 0),
             ("Search by meaning", "No permission check", 0),
             ("Top 5 passages", "In search order", 0),
-            ("LLM writes answer", "Cites passages", 0),
+            ("LLM writes answer", "Code checks each quote", 0),
         )
     }</div>
-<div class="lane after"><h3>After: when a document is added or changed</h3>{
+<div class="lane after"><h3>Now: when a document is added or changed</h3>{
         boxes(
             ("PDF", "Text, tables, scans, diagrams", 0),
-            ("Layout reader", "Docling keeps tables and headings", 4),
-            ("Picture reader", "Vision model describes diagrams and scans", 4),
+            ("Layout reader", "Docling keeps tables and headings", 1),
+            ("Picture reader", "Vision model describes diagrams and scans", 1),
             ("Splitter", "One page per passage. ID comes from the content", 5),
-            ("Search index", "Qdrant: meaning, exact words, who may read", 3),
+            ("Search index", "Qdrant: meaning, exact words, who may read", 7),
         )
     }</div>
-<div class="lane after" style="margin-bottom:0"><h3>After: when someone asks a question</h3>{
+<div class="lane after" style="margin-bottom:0"><h3>Now: when someone asks a question</h3>{
         boxes(
             ("Question", "With the person's access groups", 0),
-            ("Safe cache", "Same words, same access, nothing changed", 7),
+            ("Safe cache", "Same words, same access, nothing changed", 6),
             ("Two searches, merged", "Meaning and exact words", 2),
-            ("Permission filter", "Runs inside both searches", 3),
-            ("LLM reranker", "Best 6 of 30. Falls back to 15 unranked", 1),
-            ("Answer and proof", "Code checks each quote against the page", 6),
+            ("Permission filter", "Runs inside both searches", 4),
+            ("LLM reranker", "Best 6 of 30. Falls back to 15 unranked", 3),
+            ("LLM writes answer", "Code checks each quote", 0),
         )
     }</div>"""
 
@@ -132,7 +132,7 @@ def scorecard() -> str:
 
 def designs() -> str:
     names = {
-        "Basic RAG": "Basic RAG",
+        "Basic RAG": "First version",
         "Better search, 5 passages": "Better search, 5 passages",
         "Better search, 15 passages": "Better search, 15 passages",
         CHOSEN: "<b>LLM reranker, 6 passages (chosen)</b>",
@@ -156,7 +156,7 @@ def designs() -> str:
     key = "".join(f'<span><i style="background:{c}"></i>{words[k]}</span>' for k, c in kinds)
     count = rows[BASIC]["questions"]
     return (
-        f'<h2>Which design answers best?</h2><p class="sub">{count} questions used for choosing. '
+        f'<h2>Which option answers best?</h2><p class="sub">{count} test questions. '
         f"Right: typical time and model cost.</p>{lines}"
         f'<div class="key" style="margin-left:330px">{key}</div>'
     )

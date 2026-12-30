@@ -9,5 +9,12 @@
   ],
   "found_in_top_5_meaning": 8,
   "found_in_top_5_words": 36,
-  "found_in_top_5_both": 35
+  "found_in_top_5_both": 35,
+  "ordinary_questions": 370,
+  "ordinary_hit@5_meaning": 0.795,
+  "ordinary_ndcg@10_meaning": 0.544,
+  "ordinary_hit@5_words": 0.792,
+  "ordinary_ndcg@10_words": 0.498,
+  "ordinary_hit@5_both": 0.822,
+  "ordinary_ndcg@10_both": 0.567
 }

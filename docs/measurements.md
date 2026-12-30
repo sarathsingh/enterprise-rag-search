@@ -1,6 +1,6 @@
-# Experiments in detail
+# How each number was measured
 
-Raw results are in [results/](results/). Every number here can be reproduced with the script named beside it.
+The [README](../README.md) tells the story. This page has the evidence behind it. Raw results are in [results/](results/). Every number here can be reproduced with the script named beside it.
 
 ## How the tests work
 
@@ -10,7 +10,7 @@ Raw results are in [results/](results/). Every number here can be reproduced wit
 - An earlier grader saw only the reference answers. I replaced it because some references are wrong or incomplete, and it marked good answers as wrong. The new grader was applied to every design.
 - "Likely range" below is a 95% range from resampling the same questions.
 
-## Search, one change at a time
+## Search quality at each step
 
 `scripts/evaluate_search.py --split final`, 341 questions, no permission filter.
 
@@ -36,7 +36,30 @@ Only keyword search and the LLM reranker made a difference larger than chance. T
 | + pictures described | 76% |
 
 - Layout reading helps: 9 points better, likely range 3 to 15. The gain shows up in the answers more than in the search scores, because the model can read a table that kept its columns.
+- It also explains most of the unmatched quotes. With plain text, 25 of 185 answers had a quote that could not be found on the page. With layout reading it was 3. The quote check itself is in every version, including the first.
 - Describing pictures made no measurable difference: 2 points lower, likely range 8 lower to 4 higher.
+
+## Meaning, keywords or both
+
+`scripts/evaluate_search.py --only codes`, 38 codes from the manuals and 370 ordinary questions.
+
+| Search | Codes in top 5 | Right page in top 5 | Ranking score (nDCG@10) |
+|---|---|---|---|
+| Meaning only | 8 of 38 | 80% | 0.544 |
+| Keywords only | 36 of 38 | 79% | 0.498 |
+| **Both, merged** | 35 of 38 | 82% | 0.567 |
+
+## Permissions
+
+`scripts/evaluate_access.py`. Four analysts each ask 249 finance questions, and each may read one bank's report.
+
+| Check | Searches showing a forbidden file | Searches left empty |
+|---|---|---|
+| None | 853 of 996 | 0 |
+| After the search | 0 | 622 of 996 |
+| **Inside the search** | 0 | 0 |
+
+In a separate run of whole answers, 80 questions were asked by people without access to the marked pages. No reply cited a file they could not open. 73 said the answer was not found; the rest answered from files the person could open.
 
 ## Embedding model and size
 
